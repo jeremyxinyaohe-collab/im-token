@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Demo Wallet</title>
+<style>
+body {
+  font-family: -apple-system, sans-serif;
+  margin: 24px;
+  color: #15254b;
+  background: white;
+}
+.balance {
+  background: linear-gradient(110deg,#087aff,#09c5e9);
+  color: white;
+  padding: 24px;
+  border-radius: 22px;
+}
+.token {
+  padding: 24px 0;
+  border-bottom: 1px solid #eee;
+}
+button {
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #edf4ff;
+  color: #087aff;
+}
+</style>
+</head>
+<body>
+<h2>Demo Wallet</h2>
+<p>Account 01</p>
+<div class="balance">
+  <small>SIMULATED ASSETS</small>
+  <h1 id="total">$0.00</h1>
+  <p>Tron · Demo Network</p>
+</div>
+<h2>Tokens</h2>
+<div class="token">TRX — 0</div>
+<div class="token">
+USDT — <span id="usdt">0</span>
+</div>
+<p>Demo only. No real funds.</p>
+<button onclick="editBalance()">
+Edit Demo Balance
+</button>
+<script>
+function showBalance() {
+  let n = Number(localStorage.getItem("demoBalance") || 0);
+  document.getElementById("usdt").textContent = n.toLocaleString("en-US");
+  document.getElementById("total").textContent = n.toLocaleString("en-US", {
+    style: "currency", currency: "USD"
+  });
+}
+function editBalance() {
+  let v = prompt("Enter simulated USDT balance");
+  if (v !== null && v.trim() !== "" &&
+      Number.isFinite(Number(v)) && Number(v) >= 0) {
+    localStorage.setItem("demoBalance", Number(v));
+    showBalance();
+  }
+}
+showBalance();
+</script>
+</body>
+</html>

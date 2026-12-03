@@ -1,0 +1,14 @@
+name: DemoWallet
+options:
+  bundleIdPrefix: com.demowallet
+targets:
+  DemoWallet:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Demo Wallet

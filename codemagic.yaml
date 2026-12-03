@@ -1,12 +1,23 @@
 workflows:
-  web-check:
-    name: Demo Wallet Check
-    max_build_duration: 10
+  ios-build:
+    name: Demo Wallet iOS
+    max_build_duration: 30
+    environment:
+      xcode: latest
     scripts:
-      - name: Check HTML file
+      - name: Install XcodeGen
         script: |
-          test -s index.html
-          echo "HTML check passed"
+          brew list xcodegen || brew install xcodegen
+      - name: Generate Xcode project
+        script: |
+          xcodegen generate
+      - name: Build iOS App
+        script: |
+          xcodebuild -project DemoWallet.xcodeproj \
+            -scheme DemoWallet \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedData build \
+            CODE_SIGNING_ALLOWED=NO build
     artifacts:
-      - index.html
-
+      - build/Build/Products/Release-iphoneos/*.app
